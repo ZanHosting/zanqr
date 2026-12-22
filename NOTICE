@@ -1,0 +1,39 @@
+zanqr
+Copyright 2026 ZanHosting Corporation
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party work carried in this package
+-------------------------------------------
+
+zanqr (ZanQR.php) - QR encoding tables and logic ported from
+chillerlan/php-qrcode 5.0.5 (https://github.com/chillerlan/php-qrcode),
+which is available under the MIT License:
+
+    The MIT License (MIT)
+    
+    Copyright (c) 2015 Smiley <smiley@chillerlan.net>
+    
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+    
+    The above copyright notice and this permission notice shall be included in
+    all copies or substantial portions of the Software.
+    
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+    THE SOFTWARE.
+
+chillerlan/php-qrcode in turn ports parts of its code from the ZXing project
+(Copyright 2007 ZXing authors, https://github.com/zxing/zxing; and Copyright
+(c) Ashot Khanamiryan, https://github.com/khanamiryan/php-qrcode-detector-decoder),
+licensed under the Apache License, Version 2.0. zanqr's Reed-Solomon codec
+follows the same GF(256) approach.
