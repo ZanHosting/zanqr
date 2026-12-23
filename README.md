@@ -12,7 +12,7 @@ Requires PHP 8.5 or newer, with no extra extensions.
 
 ## Usage
 
-### Render an SVG directly
+### Rendering an SVG directly
 
 ```php
 use ZanHosting\ZanQR\ZanQR;
@@ -31,7 +31,7 @@ $svg = $qr->renderSvg(
 );
 ```
 
-### Encode a matrix and render separately
+### Encoding a matrix separately
 
 ```php
 use ZanHosting\ZanQR\ZanQR;
