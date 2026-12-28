@@ -564,7 +564,7 @@ final class ZanQR
             types: $types,
             version: $version,
             eccLevel: $options->eccLevel,
-            mask: $mask,
+            maskPattern: $mask,
         );
     }
 
@@ -805,7 +805,7 @@ final class ZanQR
     ): array {
         $size = ($version * 4) + 17;
         $dark = array_fill(0, $size, array_fill(0, $size, false));
-        $types = array_fill(0, $size, array_fill(0, $size, QrModuleType::Data));
+        $types = array_fill(0, $size, array_fill(0, $size, QrModuleType::DATA));
         $set = function (int $x, int $y, bool $isDark, QrModuleType $type) use (&$dark, &$types): void {
             $dark[$y][$x] = $isDark;
             $types[$y][$x] = $type;
@@ -825,14 +825,14 @@ final class ZanQR
             }
         };
         foreach ([[0, 0], [$size - 7, 0], [0, $size - 7]] as [$cornerX, $cornerY]) {
-            $setArea($cornerX, $cornerY, 7, 7, true, QrModuleType::Finder);
+            $setArea($cornerX, $cornerY, 7, 7, true, QrModuleType::FINDER);
             $setArea(
                 $cornerX + 1,
                 $cornerY + 1,
                 5,
                 5,
                 false,
-                QrModuleType::Finder,
+                QrModuleType::FINDER,
             );
             $setArea(
                 $cornerX + 2,
@@ -840,7 +840,7 @@ final class ZanQR
                 3,
                 3,
                 true,
-                QrModuleType::Finder,
+                QrModuleType::FINDER,
             );
         }
         $horizontal = [[7, 0], [$size - 8, 0], [7, $size - 8]];
@@ -851,19 +851,19 @@ final class ZanQR
                     $horizontal[$c][0],
                     $horizontal[$c][1] + $i,
                     false,
-                    QrModuleType::Separator,
+                    QrModuleType::SEPARATOR,
                 );
                 $set(
                     $vertical[$c][0] - $i,
                     $vertical[$c][1],
                     false,
-                    QrModuleType::Separator,
+                    QrModuleType::SEPARATOR,
                 );
             }
         }
         foreach (self::ALIGNMENT_PATTERNS[$version] as $centerY) {
             foreach (self::ALIGNMENT_PATTERNS[$version] as $centerX) {
-                if ($types[$centerY][$centerX] !== QrModuleType::Data) {
+                if ($types[$centerY][$centerX] !== QrModuleType::DATA) {
                     continue;
                 }
                 $setArea(
@@ -872,7 +872,7 @@ final class ZanQR
                     5,
                     5,
                     true,
-                    QrModuleType::Alignment,
+                    QrModuleType::ALIGNMENT,
                 );
                 $setArea(
                     $centerX - 1,
@@ -880,25 +880,25 @@ final class ZanQR
                     3,
                     3,
                     false,
-                    QrModuleType::Alignment,
+                    QrModuleType::ALIGNMENT,
                 );
-                $set($centerX, $centerY, true, QrModuleType::Alignment);
+                $set($centerX, $centerY, true, QrModuleType::ALIGNMENT);
             }
         }
         for ($i = 8; $i < $size - 8; $i++) {
             if (
-                $types[6][$i] !== QrModuleType::Data
-                || $types[$i][6] !== QrModuleType::Data
+                $types[6][$i] !== QrModuleType::DATA
+                || $types[$i][6] !== QrModuleType::DATA
             ) {
                 continue;
             }
             $isDark = $i % 2 === 0;
-            $set($i, 6, $isDark, QrModuleType::Timing);
-            $set(6, $i, $isDark, QrModuleType::Timing);
+            $set($i, 6, $isDark, QrModuleType::TIMING);
+            $set(6, $i, $isDark, QrModuleType::TIMING);
         }
-        $set(8, $size - 8, true, QrModuleType::DarkModule);
+        $set(8, $size - 8, true, QrModuleType::DARK_MODULE);
         foreach (self::formatCoordinates($size) as [$formatX, $formatY]) {
-            $set($formatX, $formatY, false, QrModuleType::Format);
+            $set($formatX, $formatY, false, QrModuleType::FORMAT);
         }
         $versionBits = self::VERSION_PATTERNS[$version] ?? null;
         if ($versionBits !== null) {
@@ -906,8 +906,8 @@ final class ZanQR
                 $a = intdiv($i, 3);
                 $b = ($i % 3) + $size - 11;
                 $isDark = (($versionBits >> $i) & 1) === 1;
-                $set($b, $a, $isDark, QrModuleType::Version);
-                $set($a, $b, $isDark, QrModuleType::Version);
+                $set($b, $a, $isDark, QrModuleType::VERSION);
+                $set($a, $b, $isDark, QrModuleType::VERSION);
             }
         }
         $this->placeCodewords($codewords, $dark, $types, $size);
@@ -960,7 +960,7 @@ final class ZanQR
         foreach (self::formatCoordinates($size) as [$x, $y]) {
             $isDark = (($bits >> intdiv($index, 2)) & 1) === 1;
             $dark[$y][$x] = $isDark;
-            $types[$y][$x] = QrModuleType::Format;
+            $types[$y][$x] = QrModuleType::FORMAT;
             $index++;
         }
     }
@@ -974,7 +974,7 @@ final class ZanQR
         foreach ($dark as $y => $row) {
             foreach ($row as $x => $isDark) {
                 if (
-                    $types[$y][$x] === QrModuleType::Data
+                    $types[$y][$x] === QrModuleType::DATA
                     && self::maskBit(
                         $mask,
                         $x,
@@ -1194,7 +1194,7 @@ final class ZanQR
         for ($y = $start; $y < $start + $logoSize; $y++) {
             for ($x = $start; $x < $start + $logoSize; $x++) {
                 $dark[$y][$x] = false;
-                $types[$y][$x] = QrModuleType::Logo;
+                $types[$y][$x] = QrModuleType::LOGO;
             }
         }
         return $logoSize;
@@ -1222,7 +1222,7 @@ final class ZanQR
         $newTypes = array_fill(
             0,
             $newSize,
-            array_fill(0, $newSize, QrModuleType::QuietZone),
+            array_fill(0, $newSize, QrModuleType::QUIET_ZONE),
         );
         foreach ($dark as $y => $row) {
             foreach ($row as $x => $value) {
@@ -1292,10 +1292,10 @@ final class ZanQR
                 $y = $upward ? $size - 1 - $count : $count;
                 for ($column = 0; $column < 2; $column++) {
                     $moduleX = $x - $column;
-                    if ($types[$y][$moduleX] !== QrModuleType::Data) {
+                    if ($types[$y][$moduleX] !== QrModuleType::DATA) {
                         continue;
                     }
-                    $types[$y][$moduleX] = QrModuleType::Data;
+                    $types[$y][$moduleX] = QrModuleType::DATA;
                     if (
                         $byteIndex < $byteCount
                         && (($codewords[$byteIndex] >> $bitIndex--) & 1)
@@ -1334,13 +1334,13 @@ final class ZanQR
         );
         $svg .= sprintf(
             '<path class="qr-dark" fill="%s" d="%s"/>',
-            htmlspecialchars($options->dark, ENT_QUOTES),
+            htmlspecialchars($options->darkColor, ENT_QUOTES),
             implode(' ', $darkModules),
         );
         if ($lightModules !== []) {
             $svg .= sprintf(
                 '<path class="qr-light" fill="%s" d="%s"/>',
-                htmlspecialchars($options->light, ENT_QUOTES),
+                htmlspecialchars($options->lightColor, ENT_QUOTES),
                 implode(' ', $lightModules),
             );
         }
@@ -1363,7 +1363,7 @@ final class ZanQR
 
     private function moduleSubpath(int $x, int $y, QrOptions $options): string
     {
-        if ($options->moduleStyle === QrModuleStyle::Circular) {
+        if ($options->moduleStyle === QrModuleStyle::CIRCULAR) {
             $radius = $options->circleRadius;
             $diameter = $radius * 2;
             $startX = $x + 0.5 - $radius;

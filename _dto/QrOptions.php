@@ -20,10 +20,10 @@ final class QrOptions
      */
     public function __construct(
         public QrEccLevel $eccLevel = QrEccLevel::L,
-        public QrModuleStyle $moduleStyle = QrModuleStyle::Square,
+        public QrModuleStyle $moduleStyle = QrModuleStyle::SQUARE,
         public float $circleRadius = 0.4,
-        public string $dark = '#000',
-        public string $light = '#fff',
+        public string $darkColor = '#000',
+        public string $lightColor = '#fff',
         public bool $drawLightModules = false,
         public int $quietZoneSize = 4,
         public int $maskPattern = -1,

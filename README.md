@@ -1,12 +1,20 @@
 # zanqr
 
-`zanqr` is a standalone PHP QR code encoder (byte mode only, with no decoder). Use it when your PHP application needs to generate version 1–40 QR codes from UTF-8 strings and render clean SVG output without installing image extensions. It selects the QR version and mask automatically, preserves module roles in `QrMatrix`, and supports square or circular modules with optional space for a center logo.
+`zanqr` is a standalone PHP QR code encoder (byte mode only, with no decoder). Use it when your PHP application needs to generate version 1–40 QR codes from UTF-8 strings and render clean SVG output without installing image extensions. It selects the QR version and mask automatically, preserves module roles in `QrMatrix` (as `QrModuleType` cases, which can be added in any version, so a `match` on them needs a default), and supports square or circular modules with optional space for a center logo.
 
 ## Installation
 
 ```sh
 composer require zanhosting/zanqr
 ```
+
+ZanHosting's PHP libraries are released together under one version number, and libraries that use each other must have the same version. Update them all at once, because Composer can leave a library unchanged when you name only that one:
+
+```sh
+composer update "zanhosting/*"
+```
+
+Versions follow [Calendar Versioning](https://calver.org) as year, month, and count: `2026.12.0` is the first version of December 2026. Code that works with one version keeps working with every later version of the same year, unless a security fix makes a change unavoidable. Anything marked `@internal` can change in any version.
 
 Requires PHP 8.5 or newer, with no extra extensions.
 
@@ -25,7 +33,7 @@ $svg = $qr->renderSvg(
     data: 'https://example.com',
     options: new QrOptions(
         eccLevel: QrEccLevel::M,
-        moduleStyle: QrModuleStyle::Circular,
+        moduleStyle: QrModuleStyle::CIRCULAR,
         quietZoneSize: 4,
     ),
 );

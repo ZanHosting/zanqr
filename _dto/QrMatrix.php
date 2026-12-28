@@ -21,7 +21,7 @@ final class QrMatrix
         public array $types = [],
         public int $version = 1,
         public QrEccLevel $eccLevel = QrEccLevel::L,
-        public int $mask = 0,
+        public int $maskPattern = 0,
     ) {}
 
     public function isDark(int $x, int $y): bool
